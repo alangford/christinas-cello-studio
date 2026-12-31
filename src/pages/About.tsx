@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { FreeLesson } from "../components/FreeLesson";
 import { Img } from "../components/Img";
 import { PageHeader } from "../components/PageHeader";
 import { routeMeta } from "../content/site";
@@ -24,12 +24,10 @@ export default function About() {
             {story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <Link className="button button--dark" to="/contact-me">
-              Contact Me
-            </Link>
           </div>
         </div>
       </section>
+      <FreeLesson />
     </>
   );
 }

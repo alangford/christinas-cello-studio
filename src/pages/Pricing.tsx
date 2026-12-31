@@ -1,14 +1,9 @@
 import { Link } from "react-router";
 import { Img } from "../components/Img";
 import { PageHeader } from "../components/PageHeader";
+import { Rates } from "../components/Rates";
 import { routeMeta } from "../content/site";
 import { usePageMeta } from "../usePageMeta";
-
-const rates = [
-  { length: "30 Minute lessons", price: "$175" },
-  { length: "45 Minute lessons", price: "$200" },
-  { length: "60 Minute lessons", price: "$225" },
-];
 
 const notes = [
   "I do lessons once a week with everyone and I recommend most students to do 45 minutes, unless the student is very young and just starting, or if they are very advanced.",
@@ -33,17 +28,7 @@ export default function Pricing() {
             </div>
 
             <h2 className="rates__heading">Monthly Pricing</h2>
-            <dl className="rates">
-              {rates.map(({ length, price }) => (
-                <div className="rate" key={length}>
-                  <dt className="rate__length">{length}</dt>
-                  <dd className="rate__price">
-                    <span className="rate__amount">{price}</span>
-                    <span className="rate__unit">/month</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <Rates />
 
             <div className="prose prose--compact">
               {notes.map((note) => (

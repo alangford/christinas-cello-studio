@@ -109,7 +109,7 @@ export function Strings() {
           <CelloString key={string.note} {...string} intro={string.note === "C"} />
         ))}
       </div>
-      <p className="strings__hint">Pluck a string.</p>
+      <p className="strings__hint">Go ahead, pluck a string.</p>
     </div>
   );
 }

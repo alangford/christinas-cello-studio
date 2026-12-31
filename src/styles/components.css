@@ -18,7 +18,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 0.5rem 0.75rem;
   padding-block: 1rem;
 }
 
@@ -26,16 +26,16 @@
   color: var(--rosin);
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 6.2vw, 1.5rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   text-decoration: none;
 }
 
 .menu-button {
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.1rem;
   border: 1px solid rgb(237 240 236 / 0.4);
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: none;
   color: inherit;
   font: inherit;
@@ -98,12 +98,29 @@
 
   .site-nav__list {
     display: flex;
-    gap: 1.6rem;
+    align-items: center;
+    gap: 1.5rem;
   }
 
   .site-nav__link {
     padding: 0.35rem 0;
     border-top: 0;
+  }
+
+  /* Contact, the last link, stands out as a button. */
+  .site-nav__list li:last-child .site-nav__link {
+    margin-block: -0.1rem;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--hall);
+    font-weight: 600;
+    text-decoration: none;
+    opacity: 1;
+  }
+
+  .site-nav__list li:last-child .site-nav__link:hover {
+    background: #e2b64f;
   }
 }
 
@@ -112,7 +129,7 @@
   display: inline-block;
   padding: 0.85em 1.6em;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: var(--gold);
   color: var(--hall);
   font: inherit;
@@ -121,6 +138,7 @@
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 160ms ease;
 }
 
 .button:hover {
@@ -141,15 +159,21 @@
   cursor: progress;
 }
 
-.text-button {
-  padding: 0.25rem 0;
-  border: 0;
-  background: none;
-  color: var(--varnish);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
+.text-link {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.text-link--light {
+  color: var(--rosin);
+  text-decoration-color: var(--gold);
 }
 
 /* ---------- Hero (home) ---------- */
@@ -161,21 +185,28 @@
 }
 
 .hero__title {
-  margin: 0 0 0.3em;
+  max-width: 11ch;
+  margin: 0 0 0.35em;
   font-size: var(--step-4);
   line-height: 0.98;
   letter-spacing: -0.02em;
 }
 
 .hero__tagline {
-  max-width: 24ch;
+  max-width: 38ch;
   margin: 0 0 2rem;
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-size: var(--step-2);
-  font-style: italic;
-  line-height: 1.2;
+  font-size: var(--step-1);
+  line-height: 1.4;
   color: rgb(237 240 236 / 0.92);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
 }
 
 .hero__photo {
@@ -256,30 +287,67 @@
 
 .strings__hint {
   margin: 0.75rem 0 0 2.25rem;
-  color: rgb(237 240 236 / 0.75);
-  font-size: var(--step--1);
+  color: rgb(237 240 236 / 0.85);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
 }
 
 /* ---------- Page header ---------- */
 .page-header {
   position: relative;
-  padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2.5rem, 7vw, 4.5rem);
+  padding-block: clamp(2.5rem, 7vw, 4.5rem) calc(clamp(2.5rem, 6vw, 4rem) + 26px);
   background-position: center;
   background-size: cover;
 }
 
+/* Four strings, thinnest to thickest, echoing the ones on the home page. */
 .page-header::after {
   content: "";
   position: absolute;
   inset: auto 0 0 0;
-  height: 2px;
-  background: var(--gold);
+  height: 26px;
+  background: linear-gradient(
+    var(--gold) 0 1px,
+    transparent 1px 8px,
+    var(--gold) 8px 9.5px,
+    transparent 9.5px 16px,
+    var(--gold) 16px 18px,
+    transparent 18px 23px,
+    var(--gold) 23px 26px
+  );
 }
 
 .page-header__title {
   margin: 0;
   font-size: var(--step-3);
   letter-spacing: -0.015em;
+}
+
+/* ---------- Free lesson invitation ---------- */
+.invite {
+  --focus: var(--rosin);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  background: var(--varnish);
+  color: var(--rosin);
+}
+
+.invite__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.invite__title {
+  margin: 0;
+  font-size: var(--step-3);
+}
+
+.invite__text {
+  margin: 0.5rem 0 0;
+  font-size: var(--step-1);
 }
 
 /* ---------- Footer ---------- */

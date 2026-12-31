@@ -40,10 +40,6 @@
   max-width: 22rem;
 }
 
-.portrait--tall {
-  max-width: 19rem;
-}
-
 .portrait--wide {
   max-width: none;
 }
@@ -80,6 +76,71 @@
   line-height: 1.3;
 }
 
+.feature-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+}
+
+/* ---------- Home ---------- */
+.students {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.students .text-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 60rem) {
+  .students {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+
+.location {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+
+.location__map {
+  width: 100%;
+  height: 100%;
+  min-height: 15rem;
+  object-fit: cover;
+  object-position: 28% 50%;
+}
+
+.location__copy {
+  align-self: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.location__copy p {
+  margin: 0;
+}
+
+.location__title {
+  margin: 0 0 0.75rem;
+  font-size: var(--step-2);
+}
+
+@media (min-width: 52rem) {
+  .location {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
 /* ---------- Testimonials ---------- */
 .quote {
   margin: 0;
@@ -104,40 +165,40 @@
   font-weight: 600;
 }
 
-.quote__controls {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
-  font-size: var(--step--1);
+.quote__text p + p {
+  margin-top: 1em;
 }
 
-.quote__arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-height: 2.5rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--varnish);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--varnish);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+.quote__text--large p {
+  font-size: var(--step-2);
+  line-height: 1.3;
 }
 
-.quote__arrow:hover {
-  border-color: var(--hall);
-  background: var(--hall);
-  color: var(--rosin);
+.testimonials {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
 }
 
-.quote__arrow:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
+.testimonial {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.testimonial__photo {
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+@media (min-width: 52rem) {
+  .testimonial {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
 }
 
 /* ---------- Recordings ---------- */

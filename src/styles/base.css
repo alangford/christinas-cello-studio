@@ -81,7 +81,19 @@ main:focus {
   padding-bottom: clamp(1rem, 3vw, 2rem);
 }
 
+.section--tight-top {
+  padding-top: 0;
+}
+
+.section--tint {
+  background: var(--tint);
+}
+
 .section__title {
   margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
   font-size: var(--step-3);
+}
+
+.section__title--close {
+  margin-bottom: 1.25rem;
 }

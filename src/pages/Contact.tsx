@@ -66,10 +66,10 @@ export default function Contact() {
                 <textarea id="message" name="message" rows={6} required />
               </div>
               <button className="button button--dark" type="submit" disabled={status === "sending"}>
-                Submit
+                Send message
               </button>
               <p className="form__status" role="status" aria-live="polite">
-                {status === "sent" && "Thanks for submitting!"}
+                {status === "sent" && "Thanks for reaching out!"}
                 {status === "mailto" && "Your email app should open with your message ready to send."}
                 {status === "error" && `Your message didn't send. Email ${site.email} or call ${site.phone} instead.`}
               </p>

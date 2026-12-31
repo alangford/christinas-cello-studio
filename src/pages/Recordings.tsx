@@ -1,3 +1,4 @@
+import { FreeLesson } from "../components/FreeLesson";
 import { Img } from "../components/Img";
 import { PageHeader } from "../components/PageHeader";
 import { routeMeta } from "../content/site";
@@ -31,7 +32,7 @@ export default function Recordings() {
                 allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
               />
               <a className="recording__link" href="https://youtu.be/bJWGiclzVUY">
-                https://youtu.be/bJWGiclzVUY
+                Watch on YouTube
               </a>
             </article>
 
@@ -45,7 +46,7 @@ export default function Recordings() {
                 allow="autoplay"
               />
               <a className="recording__link" href={soundcloud}>
-                Christina&rsquo;s Senior Recital (Soundcloud)
+                Listen on SoundCloud
               </a>
             </article>
 
@@ -59,12 +60,13 @@ export default function Recordings() {
                 allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
               />
               <a className="recording__link" href="https://www.youtube.com/watch?v=_hrMgw_yVtY">
-                Bach Cello Suite 6 Prelude - YouTube
+                Watch on YouTube
               </a>
             </article>
           </div>
         </div>
       </section>
+      <FreeLesson />
     </>
   );
 }

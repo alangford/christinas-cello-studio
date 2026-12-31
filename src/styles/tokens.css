@@ -1,8 +1,9 @@
 :root {
   /* Colour: concert-hall teal, rosin-grey paper, string gold, cello varnish */
   --hall: #12353a;
-  --rosin: #edf0ec;
-  --mist: #d3dfdb;
+  --rosin: #f5f6f1;
+  --mist: #d6e0dc;
+  --tint: #e6ece7;
   --varnish: #8a3a1c;
   --gold: #d6a63c;
   --ink: #12353a;
@@ -24,5 +25,5 @@
   --container: 72rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --measure: 62ch;
-  --radius: 4px;
+  --radius: 10px;
 }

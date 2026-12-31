@@ -1,3 +1,4 @@
+import { FreeLesson } from "../components/FreeLesson";
 import { Img } from "../components/Img";
 import { PageHeader } from "../components/PageHeader";
 import { routeMeta } from "../content/site";
@@ -53,6 +54,7 @@ export default function Faq() {
           </dl>
         </div>
       </section>
+      <FreeLesson />
     </>
   );
 }

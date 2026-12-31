@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { FreeLesson } from "../components/FreeLesson";
 import { Img } from "../components/Img";
 import type { ImageKey } from "../content/images";
 import { PageHeader } from "../components/PageHeader";
 import { routeMeta } from "../content/site";
 import { usePageMeta } from "../usePageMeta";
 
-// Add more entries here and previous/next controls appear automatically.
+// Add more entries here. A blank line in a quote starts a new paragraph.
 const testimonials: Array<{ quote: string; name: string; image: ImageKey }> = [
   {
     quote:
@@ -32,21 +32,6 @@ Look!  Up in the sky…it’s a bird…a plane…no, it’s Super Cello Teacher!
 
 export default function Testimonials() {
   usePageMeta(routeMeta("/student-testimonials"));
-  const [index, setIndex] = useState(0);
-  const current = testimonials[index];
-  const many = testimonials.length > 1;
-
-  // Automatically advance while keeping each quote paired with its portrait.
-  useEffect(() => {
-    if (!many) return;
-    const timer = window.setInterval(() => {
-      setIndex((currentIndex) => (currentIndex + 1) % testimonials.length);
-    }, 7000);
-    return () => window.clearInterval(timer);
-  }, [many]);
-
-  const previous = () => setIndex((currentIndex) => (currentIndex - 1 + testimonials.length) % testimonials.length);
-  const next = () => setIndex((currentIndex) => (currentIndex + 1) % testimonials.length);
 
   return (
     <>
@@ -54,40 +39,27 @@ export default function Testimonials() {
       <section className="section">
         <div className="container">
           <Img name="testimonialBanner" className="wide-image wide-image--spaced" />
-          <div className="split split--photo-first split--center">
-            <Img name={current.image} className="portrait portrait--tall testimonial-photo" />
-            <figure className="quote">
-              <blockquote className="quote__text">
-                <p>{current.quote}</p>
-              </blockquote>
-              <figcaption className="quote__cite">{current.name}</figcaption>
-              {many && (
-                <div className="quote__controls">
-                  <button
-                    type="button"
-                    className="quote__arrow"
-                    aria-label="Previous testimonial"
-                    onClick={previous}
-                  >
-                    <span aria-hidden="true">←</span> Previous
-                  </button>
-                  <span aria-live="polite">
-                    {index + 1} of {testimonials.length}
-                  </span>
-                  <button
-                    type="button"
-                    className="quote__arrow"
-                    aria-label="Next testimonial"
-                    onClick={next}
-                  >
-                    Next <span aria-hidden="true">→</span>
-                  </button>
+          <div className="testimonials">
+            {testimonials.map(({ quote, name, image }) => (
+              <figure className="testimonial quote" key={name}>
+                <Img name={image} className="testimonial__photo" />
+                <div>
+                  <blockquote className="quote__text">
+                    {quote
+                      .trim()
+                      .split(/\n\s*\n/)
+                      .map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                  </blockquote>
+                  <figcaption className="quote__cite">{name}</figcaption>
                 </div>
-              )}
-            </figure>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
+      <FreeLesson />
     </>
   );
 }
