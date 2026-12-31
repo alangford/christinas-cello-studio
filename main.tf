@@ -204,7 +204,6 @@ def consume_rate_limit(source_ip):
     now = int(time.time())
     cutoff = now - RATE_LIMIT_WINDOW
     values = {
-        ":zero": 0,
         ":one": 1,
         ":now": now,
         ":cutoff": cutoff,
@@ -217,7 +216,8 @@ def consume_rate_limit(source_ip):
             UpdateExpression="SET #count = if_not_exists(#count, :zero) + :one, window_start = if_not_exists(window_start, :now), expires_at = :expires",
             ConditionExpression="attribute_not_exists(window_start) OR window_start > :cutoff",
             ExpressionAttributeNames={"#count": "request_count"},
-            ExpressionAttributeValues=values,
+            # DynamoDB rejects unused values, so :zero is passed only here.
+            ExpressionAttributeValues={**values, ":zero": 0},
             ReturnValues="UPDATED_NEW",
         )
     except ClientError as error:

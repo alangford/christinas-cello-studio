@@ -27,13 +27,18 @@ export function Header() {
         </button>
         <nav id="site-nav" className="site-nav" data-open={open} aria-label="Main">
           <ul className="site-nav__list">
-            {nav.map(({ path, label }) => (
+            {nav.slice(1).map(({ path, label }) => (
               <li key={path}>
                 <NavLink to={path} end className="site-nav__link">
                   {label}
                 </NavLink>
               </li>
             ))}
+            <li className="site-nav__book">
+              <Link to="/contact-me" className="button button--small">
+                Free first lesson
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>

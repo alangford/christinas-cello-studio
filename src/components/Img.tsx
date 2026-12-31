@@ -5,9 +5,10 @@ type Props = {
   alt?: string;
   className?: string;
   eager?: boolean;
+  focus?: string;
 };
 
-export function Img({ name, alt, className, eager = false }: Props) {
+export function Img({ name, alt, className, eager = false, focus }: Props) {
   const { src, width, height, alt: defaultAlt } = image(name);
   return (
     <img
@@ -18,6 +19,7 @@ export function Img({ name, alt, className, eager = false }: Props) {
       alt={alt ?? defaultAlt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
+      style={focus ? { objectPosition: focus } : undefined}
     />
   );
 }

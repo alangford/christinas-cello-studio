@@ -2,7 +2,7 @@ import data from "./routes.json";
 
 export const site = {
   name: data.siteName,
-  email: "kenley.christina@gmail.com",
+  email: "christinasmour@gmail.com",
   phone: "(503) 396-9021",
   phoneHref: "tel:+15033969021",
   facebook: "https://www.facebook.com/profile.php?id=100094879916978",

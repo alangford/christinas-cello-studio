@@ -3,10 +3,10 @@ import { pluck } from "./pluck";
 
 // Open cello strings, high to low as you look down the page. Frequencies are A3, D3, G2, C2.
 const STRINGS = [
-  { note: "A", frequency: 220.0, width: 1.6, wobble: 13 },
-  { note: "D", frequency: 146.83, width: 2.2, wobble: 11 },
-  { note: "G", frequency: 98.0, width: 3.0, wobble: 9.5 },
-  { note: "C", frequency: 65.41, width: 4.0, wobble: 8 },
+  { note: "A", frequency: 220.0, width: 1, wobble: 13 },
+  { note: "D", frequency: 146.83, width: 1.5, wobble: 11 },
+  { note: "G", frequency: 98.0, width: 2, wobble: 9.5 },
+  { note: "C", frequency: 65.41, width: 2.75, wobble: 8 },
 ] as const;
 
 const HEIGHT = 56;
@@ -103,13 +103,10 @@ function CelloString({ note, frequency, width, wobble, intro }: StringProps & { 
 
 export function Strings() {
   return (
-    <div className="strings container">
-      <div role="group" aria-label="Open cello strings">
-        {STRINGS.map((string) => (
-          <CelloString key={string.note} {...string} intro={string.note === "C"} />
-        ))}
-      </div>
-      <p className="strings__hint">Pluck a string.</p>
+    <div role="group" aria-label="Open cello strings">
+      {STRINGS.map((string) => (
+        <CelloString key={string.note} {...string} intro={string.note === "C"} />
+      ))}
     </div>
   );
 }

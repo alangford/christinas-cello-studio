@@ -1,4 +1,5 @@
-import { site } from "../content/site";
+import { Link } from "react-router";
+import { nav, site } from "../content/site";
 import { Img } from "./Img";
 
 function FacebookIcon() {
@@ -26,11 +27,21 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container site-footer__grid">
+        <Img name="footer" className="site-footer__image" alt={site.name} />
+        <nav aria-label="Footer">
+          <ul className="site-footer__nav">
+            {nav.map(({ path, label }) => (
+              <li key={path}>
+                <Link to={path}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="site-footer__contact">
-          <a className="site-footer__link" href={`mailto:${site.email}`}>
+          <a href={`mailto:${site.email}`}>
             {site.email}
           </a>
-          <a className="site-footer__link" href={site.phoneHref}>
+          <a href={site.phoneHref}>
             {site.phone}
           </a>
           <ul className="social">
@@ -46,7 +57,6 @@ export function Footer() {
             </li>
           </ul>
         </div>
-        <Img name="footer" className="site-footer__image" />
       </div>
       <p className="container site-footer__legal">{site.copyright}</p>
     </footer>

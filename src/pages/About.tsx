@@ -1,6 +1,5 @@
-import { Link } from "react-router";
+import { FreeLesson } from "../components/FreeLesson";
 import { Img } from "../components/Img";
-import { PageHeader } from "../components/PageHeader";
 import { routeMeta } from "../content/site";
 import { usePageMeta } from "../usePageMeta";
 
@@ -16,20 +15,19 @@ export default function About() {
 
   return (
     <>
-      <PageHeader title="My Cello Story" />
       <section className="section">
-        <div className="container split split--photo-first">
-          <Img name="bio" className="portrait" eager />
+        <div className="container split split--top">
+          <Img name="contact" className="photo" alt="Christina smiling with her cello" eager />
           <div className="prose">
+            <h1 className="page-title__heading">My cello story</h1>
             {story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <Link className="button button--dark" to="/contact-me">
-              Contact Me
-            </Link>
+            <Img name="bio" className="about__childhood" alt="Christina playing the cello as a young girl" />
           </div>
         </div>
       </section>
+      <FreeLesson />
     </>
   );
 }
