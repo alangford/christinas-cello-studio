@@ -92,7 +92,7 @@ export default function Home() {
       <section className="section section--flush">
         <div className="container duo">
           <div className="duo__card duo__card--varnish">
-            <p className="duo__line">If you have a pulse, you can become a cello wizard, and I can help you get there.</p>
+            <p className="duo__line">I actually teach more adults than kids, although I love teaching any age.</p>
             <Link className="text-link text-link--light" to="/about-1">
               Common questions
             </Link>
