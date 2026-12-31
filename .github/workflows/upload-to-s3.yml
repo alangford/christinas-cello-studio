@@ -46,16 +46,12 @@ jobs:
           VITE_FORM_ENDPOINT: ${{ secrets.VITE_FORM_ENDPOINT }}
 
       - name: Sync to S3
-        run: |
-          aws s3 sync ./dist/ s3://${{ secrets.S3_BUCKET }} \
-            --delete
+        run: bash scripts/deploy-site.sh "${{ secrets.S3_BUCKET }}"
       - name: Invalidate Cloudfront
         run: |
           aws cloudfront create-invalidation --distribution-id ${{ secrets.DISTRIBUTION_ID }} --paths "/*"
       - name: Sync to S3 again
-        run: |
-          aws s3 sync ./dist/ s3://${{ secrets.S3_BUCKET_2 }} \
-            --delete
+        run: bash scripts/deploy-site.sh "${{ secrets.S3_BUCKET_2 }}"
       - name: Invalidate Cloudfront
         run: |
           aws cloudfront create-invalidation --distribution-id ${{ secrets.DISTRIBUTION_ID_2 }} --paths "/*"
