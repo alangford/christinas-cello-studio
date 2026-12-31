@@ -37,7 +37,8 @@ The canonical SEO URL remains `https://www.christinascellostudio.com`. The alter
 - Lesson prices (home and Pricing pages): `src/components/Rates.tsx`.
 - Colours and type sizes: `src/styles/tokens.css`.
 - Testimonials and their paired images: `src/pages/Testimonials.tsx`.
-- The pluckable strings on the home page are in `src/components/Strings.tsx`. Remove `<Strings />` from `src/pages/Home.tsx` to take them out.
+- The playable strings on the Recordings page are in `src/components/Strings.tsx`. Remove their section from `src/pages/Recordings.tsx` to take them out.
+- The contact details, map and form on the home and Contact pages: `src/components/Booking.tsx`.
 
 ## Contact form
 

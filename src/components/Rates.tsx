@@ -1,6 +1,6 @@
 const rates = [
   { length: "30 minute lessons", price: "$175" },
-  { length: "45 minute lessons", price: "$200", note: "What I recommend for most students" },
+  { length: "45 minute lessons", price: "$200", note: "Recommended for most students" },
   { length: "60 minute lessons", price: "$225" },
 ];
 
@@ -9,11 +9,11 @@ export function Rates() {
   return (
     <dl className="rates">
       {rates.map(({ length, price, note }) => (
-        <div className={note ? "rate rate--pick" : "rate"} key={length}>
+        <div className="rate" key={length}>
           <dt className="rate__length">{length}</dt>
           <dd className="rate__price">
             <span className="rate__amount">{price}</span>
-            <span className="rate__unit">/month</span>
+            <span className="rate__unit">per month</span>
           </dd>
           {note && <dd className="rate__note">{note}</dd>}
         </div>

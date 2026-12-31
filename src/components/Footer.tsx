@@ -38,10 +38,10 @@ export function Footer() {
           </ul>
         </nav>
         <div className="site-footer__contact">
-          <a className="site-footer__link" href={`mailto:${site.email}`}>
+          <a href={`mailto:${site.email}`}>
             {site.email}
           </a>
-          <a className="site-footer__link" href={site.phoneHref}>
+          <a href={site.phoneHref}>
             {site.phone}
           </a>
           <ul className="social">

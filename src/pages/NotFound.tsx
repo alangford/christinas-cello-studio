@@ -11,12 +11,14 @@ export default function NotFound() {
   return (
     <>
       <PageHeader title="Page not found" />
-      <section className="section">
+      <section className="section section--after-title">
         <div className="container prose">
           <p>That address doesn&rsquo;t match a page on this site.</p>
-          <Link className="button" to="/">
-            Go to the home page
-          </Link>
+          <div className="actions">
+            <Link className="button" to="/">
+              Go to the home page
+            </Link>
+          </div>
         </div>
       </section>
     </>

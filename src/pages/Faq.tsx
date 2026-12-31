@@ -7,22 +7,22 @@ const faqs = [
   {
     question: "What is the age range you teach?",
     answer:
-      "I actually teach more adults than kids, although I love teaching any age. Overall, if you have a pulse you can become a cello wizard and I can help you get there.",
+      "I teach more adults than kids, although I love teaching any age. It is never too late to start, and I can help you get there.",
   },
   {
     question: "Do you teach out of Suzuki?",
     answer:
-      "I teach Suzuki 1-4, but I white out the fingerings to help students focus on the notes and learn to read music faster. My students are awesome sightreaders.",
+      "I teach Suzuki 1-4, but I white out the fingerings to help students focus on the notes and learn to read music faster. My students become strong sight-readers.",
   },
   {
     question: "Do you do recitals?",
     answer:
-      "We do about two recitals a year. One formal one in the fall with a piano accompanist and a spring one at a park.",
+      "We do about two recitals a year: a formal one in the fall with a piano accompanist, and one in the spring at a park.",
   },
   {
     question: "Do all your students have to participate in the recitals?",
     answer:
-      "Everyone in my studio in the past has been a part of the recitals. Brene Brown's Ted Talk about vulnerability explains how awesome it is to be able to put yourself out there. Recitals also provide great motivation to really polish off a piece AND for family/friends to celebrate you being awesome!",
+      "Everyone in my studio has taken part so far. Performing takes some courage, and it is great motivation to polish a piece and share it with family and friends.",
   },
   {
     question: "Do you teach lessons bi-weekly?",
@@ -39,14 +39,14 @@ export default function Faq() {
 
   return (
     <>
-      <PageHeader title="Frequently Asked Questions" image="recitalB" focus="50% 70%" />
-      <section className="section section--first">
+      <PageHeader title="Frequently asked questions" />
+      <section className="section section--after-title">
         <div className="container">
-          <dl className="faq">
+          <dl className="rows">
             {faqs.map(({ question, answer }) => (
-              <div className="faq__item" key={question}>
-                <dt className="faq__question">{question}</dt>
-                <dd className="faq__answer">{answer}</dd>
+              <div className="row" key={question}>
+                <dt className="row__title">{question}</dt>
+                <dd className="row__body">{answer}</dd>
               </div>
             ))}
           </dl>

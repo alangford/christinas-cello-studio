@@ -1,5 +1,6 @@
 import { FreeLesson } from "../components/FreeLesson";
 import { PageHeader } from "../components/PageHeader";
+import { Strings } from "../components/Strings";
 import { routeMeta } from "../content/site";
 import { usePageMeta } from "../usePageMeta";
 
@@ -16,8 +17,8 @@ export default function Recordings() {
 
   return (
     <>
-      <PageHeader title="My Recordings" image="recordings" />
-      <section className="section section--first">
+      <PageHeader title="Recordings" image="recordings" focus="50% 30%" />
+      <section className="section section--after-title">
         <div className="container recordings">
           <article className="recording">
             <h2 className="recording__title">Fall 2022 Recital</h2>
@@ -60,6 +61,15 @@ export default function Recordings() {
               Watch on YouTube
             </a>
           </article>
+        </div>
+      </section>
+      <section className="section section--stone">
+        <div className="container">
+          <div className="section__head">
+            <h2 className="section__title">The four strings of the cello</h2>
+            <p className="section__intro">Select a string to hear its note.</p>
+          </div>
+          <Strings />
         </div>
       </section>
       <FreeLesson />

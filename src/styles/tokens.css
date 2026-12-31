@@ -1,32 +1,29 @@
 :root {
-  /* Colour: honey spruce, cello varnish and concert-hall teal on clean paper */
-  --honey: #f4cb6c;
-  --honey-soft: #fcedc9;
-  --varnish: #8a3a1c;
-  --hall: #12353a;
-  --paper: #fffefb;
-  --tint: #e8f0ec;
-  --line: #cfdad5;
-  --ink: #12353a;
-  --ink-soft: #3f5c5f;
+  /* Colour: evergreen and stone, with cello varnish as the accent */
+  --green: #2f4539;
+  --green-dark: #22332a;
+  --varnish: #8a4a31;
+  --stone: #f4f2ee;
+  --paper: #ffffff;
+  --line: #dad8d1;
+  --ink: #25302a;
+  --ink-soft: #57625b;
   --focus: var(--varnish);
 
   /* Type */
-  --font-display: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-display: "Marcellus", "Palatino Linotype", Georgia, serif;
   --font-body: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --step--1: clamp(0.9rem, 0.88rem + 0.1vw, 0.97rem);
-  --step-0: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-  --step-2: clamp(1.65rem, 1.35rem + 1.5vw, 2.4rem);
-  --step-3: clamp(2.3rem, 1.7rem + 2.8vw, 4rem);
-  --step-4: clamp(3.1rem, 1.7rem + 5.6vw, 6.4rem);
+  --step--1: clamp(0.92rem, 0.9rem + 0.1vw, 0.98rem);
+  --step-0: clamp(1.0625rem, 1.02rem + 0.2vw, 1.15rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.35vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.3rem + 0.7vw, 1.85rem);
+  --step-3: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --step-4: clamp(2.6rem, 1.8rem + 3.4vw, 4.5rem);
 
   /* Layout */
-  --container: 72rem;
+  --container: 76rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --edge: max(var(--gutter), (100% - var(--container)) / 2);
-  --overhang: clamp(2rem, 5vw, 4rem);
-  --measure: 62ch;
-  --radius: 20px;
+  --measure: 60ch;
+  --radius: 3px;
 }

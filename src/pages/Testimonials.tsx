@@ -35,27 +35,25 @@ export default function Testimonials() {
 
   return (
     <>
-      <PageHeader title="Student Testimonials" image="testimonialBanner" focus="45% 40%" />
-      <section className="section section--first">
+      <PageHeader title="Student testimonials" image="testimonialBanner" focus="50% 40%" />
+      <section className="section section--after-title">
         <div className="container">
-          <div className="testimonials">
-            {testimonials.map(({ quote, name, image }) => (
-              <figure className="testimonial quote" key={name}>
-                <Img name={image} className="testimonial__photo" />
-                <div className="testimonial__body">
-                  <blockquote className="quote__text">
-                    {quote
-                      .trim()
-                      .split(/\n\s*\n/)
-                      .map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                  </blockquote>
-                  <figcaption className="quote__cite">{name}</figcaption>
-                </div>
-              </figure>
-            ))}
-          </div>
+          {testimonials.map(({ quote, name, image }) => (
+            <figure className="testimonial" key={name}>
+              <Img name={image} className="testimonial__photo" />
+              <div>
+                <blockquote>
+                  {quote
+                    .trim()
+                    .split(/\n\s*\n/)
+                    .map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                </blockquote>
+                <figcaption>{name}</figcaption>
+              </div>
+            </figure>
+          ))}
         </div>
       </section>
       <FreeLesson />
