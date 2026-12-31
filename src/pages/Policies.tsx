@@ -51,16 +51,9 @@ export default function Policies() {
 
   return (
     <>
-      <PageHeader title="About the Studio" texture="notes" />
+      <PageHeader title="About the Studio" intro={intro} image="policies" />
 
-      <section className="section section--tight-bottom">
-        <div className="container split split--balanced split--center">
-          <Img name="policies" className="portrait portrait--wide" eager />
-          <p className="lede">{intro}</p>
-        </div>
-      </section>
-
-      <section className="section">
+      <section className="section section--first">
         <div className="container">
           <h2 className="section__title">Policies</h2>
           <div className="policy-layout">
@@ -87,8 +80,8 @@ export default function Policies() {
             </div>
           </div>
           <div className="image-pair">
-            <Img name="recitalA" className="image-pair__item" />
-            <Img name="recitalB" className="image-pair__item" />
+            <Img name="recitalA" className="photo" />
+            <Img name="recitalB" className="photo" />
           </div>
         </div>
       </section>

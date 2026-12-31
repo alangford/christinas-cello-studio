@@ -12,29 +12,30 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="container hero__grid">
-          <div className="hero__copy">
-            <h1 className="hero__title">Cello lessons for any age or level</h1>
-            <p className="hero__tagline">
-              Weekly lessons with Christina Kenley in South Jordan, Utah. Your first one is free.
-            </p>
-            <div className="hero__actions">
-              <Link className="button" to="/contact-me">
-                Schedule a free first lesson
-              </Link>
-              <Link className="text-link text-link--light" to="/lessons">
-                See pricing
-              </Link>
-            </div>
+        <div className="hero__copy">
+          <h1 className="hero__title">Cello lessons for any age or level</h1>
+          <p className="hero__tagline">
+            Weekly lessons with Christina Kenley in South Jordan, Utah. Your first one is free.
+          </p>
+          <div className="link-row">
+            <Link className="button" to="/contact-me">
+              Schedule a free first lesson
+            </Link>
+            <Link className="text-link text-link--ink" to="/lessons">
+              See pricing
+            </Link>
           </div>
-          <Img name="hero" className="hero__photo" eager />
         </div>
+        <Img name="hero" className="hero__photo" eager />
         <Strings />
       </section>
 
-      <section className="section">
-        <div className="container split split--balanced split--center">
-          <Img name="recordings" className="feature-image" alt="Christina playing the cello on a wooden bridge" />
+      <section className="section section--first">
+        <div className="container split">
+          <div className="collage">
+            <Img name="recordings" className="photo" alt="Christina playing the cello on a wooden bridge" />
+            <Img name="bio" className="collage__snapshot" alt="Christina playing the cello as a young girl" />
+          </div>
           <div className="prose">
             <h2 className="section__title section__title--close">Hi, I&rsquo;m Christina</h2>
             <p>
@@ -54,11 +55,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section section--hall">
         <div className="container students">
           <Img
             name="testimonialBanner"
-            className="feature-image"
+            className="photo"
             alt="A group of students and families outdoors with their cellos"
           />
           <figure className="quote">
@@ -69,7 +70,7 @@ export default function Home() {
               </p>
             </blockquote>
             <figcaption className="quote__cite">Tina Lyon, parent</figcaption>
-            <Link className="text-link" to="/student-testimonials">
+            <Link className="text-link text-link--light" to="/student-testimonials">
               Read more from students
             </Link>
           </figure>
@@ -77,31 +78,31 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <div className="container split split--balanced">
-          <div className="prose">
-            <h2 className="section__title section__title--close">Weekly lessons, one monthly price</h2>
-            <p>
-              I recommend 45 minutes for most students, unless they are very young and just starting, or very advanced.
-            </p>
-            <p className="link-row">
-              <Link className="text-link" to="/lessons">
-                How pricing works
-              </Link>
-              <Link className="text-link" to="/about-1">
-                Common questions
-              </Link>
-            </p>
-          </div>
+        <div className="container">
+          <h2 className="section__title">Weekly lessons, one monthly price</h2>
           <Rates />
+          <p className="after-rates">
+            <Link className="text-link" to="/lessons">
+              How pricing works
+            </Link>
+          </p>
         </div>
       </section>
 
-      <section className="section section--tight-top">
-        <div className="container location">
-          <Img name="location" className="location__map" alt="Map showing the studio in South Jordan, Utah" />
-          <div className="location__copy">
-            <h2 className="location__title">In South Jordan, Utah</h2>
-            <p>I teach in the afternoons and evenings, Monday through Thursday.</p>
+      <section className="section section--flush">
+        <div className="container duo">
+          <div className="duo__card duo__card--varnish">
+            <p className="duo__line">If you have a pulse, you can become a cello wizard, and I can help you get there.</p>
+            <Link className="text-link text-link--light" to="/about-1">
+              Common questions
+            </Link>
+          </div>
+          <div className="duo__card">
+            <Img name="location" className="duo__map" alt="Map showing the studio in South Jordan, Utah" />
+            <div className="duo__body">
+              <h2 className="duo__title">In South Jordan, Utah</h2>
+              <p>I teach in the afternoons and evenings, Monday through Thursday.</p>
+            </div>
           </div>
         </div>
       </section>

@@ -103,7 +103,7 @@ function CelloString({ note, frequency, width, wobble, intro }: StringProps & { 
 
 export function Strings() {
   return (
-    <div className="strings container">
+    <div className="strings">
       <div role="group" aria-label="Open cello strings">
         {STRINGS.map((string) => (
           <CelloString key={string.note} {...string} intro={string.note === "C"} />

@@ -1,5 +1,4 @@
 import { FreeLesson } from "../components/FreeLesson";
-import { Img } from "../components/Img";
 import { PageHeader } from "../components/PageHeader";
 import { routeMeta } from "../content/site";
 import { usePageMeta } from "../usePageMeta";
@@ -40,10 +39,9 @@ export default function Faq() {
 
   return (
     <>
-      <PageHeader title="Frequently Asked Questions" />
-      <section className="section">
+      <PageHeader title="Frequently Asked Questions" image="recitalB" focus="50% 70%" />
+      <section className="section section--first">
         <div className="container">
-          <Img name="faq" className="wide-image wide-image--spaced" eager />
           <dl className="faq">
             {faqs.map(({ question, answer }) => (
               <div className="faq__item" key={question}>

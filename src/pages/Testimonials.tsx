@@ -35,15 +35,14 @@ export default function Testimonials() {
 
   return (
     <>
-      <PageHeader title="Student Testimonials" texture="notes" />
-      <section className="section">
+      <PageHeader title="Student Testimonials" image="testimonialBanner" focus="45% 40%" />
+      <section className="section section--first">
         <div className="container">
-          <Img name="testimonialBanner" className="wide-image wide-image--spaced" />
           <div className="testimonials">
             {testimonials.map(({ quote, name, image }) => (
               <figure className="testimonial quote" key={name}>
                 <Img name={image} className="testimonial__photo" />
-                <div>
+                <div className="testimonial__body">
                   <blockquote className="quote__text">
                     {quote
                       .trim()

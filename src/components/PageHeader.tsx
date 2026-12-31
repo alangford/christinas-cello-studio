@@ -1,22 +1,26 @@
-import { image, type ImageKey } from "../content/images";
+import type { ReactNode } from "react";
+import type { ImageKey } from "../content/images";
+import { Img } from "./Img";
 
 type Props = {
   title: string;
-  texture?: ImageKey;
+  intro?: string;
+  image?: ImageKey;
+  /** Which part of the photo to keep in view when it is cropped, e.g. "50% 20%". */
+  focus?: string;
+  children?: ReactNode;
 };
 
-export function PageHeader({ title, texture }: Props) {
-  const style = texture
-    ? {
-        backgroundImage: `linear-gradient(rgb(18 53 58 / 0.93), rgb(18 53 58 / 0.93)), url("${image(texture).src}")`,
-      }
-    : undefined;
-
+export function PageHeader({ title, intro, image, focus, children }: Props) {
   return (
-    <section className="page-header" style={style}>
-      <div className="container">
+    <section className="page-header">
+      <div className={image ? "page-header__copy" : "page-header__copy page-header__copy--wide"}>
         <h1 className="page-header__title">{title}</h1>
+        {intro && <p className="page-header__intro">{intro}</p>}
+        {children}
       </div>
+      {image && <Img name={image} className="page-header__photo" focus={focus} eager />}
+      <div className="page-header__strings" aria-hidden="true" />
     </section>
   );
 }

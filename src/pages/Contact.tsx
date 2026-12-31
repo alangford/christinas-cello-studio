@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import { Img } from "../components/Img";
 import { PageHeader } from "../components/PageHeader";
 import { routeMeta, site } from "../content/site";
 import { usePageMeta } from "../usePageMeta";
@@ -42,16 +41,15 @@ export default function Contact() {
 
   return (
     <>
-      <PageHeader title="Contact Me" />
-      <section className="section">
-        <div className="container split split--text-first">
-          <div className="contact">
-            <p className="lede">Contact me to try the cello and schedule your first lesson free of charge!</p>
-            <p className="contact__details">
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-              <a href={site.phoneHref}>{site.phone}</a>
-            </p>
-
+      <PageHeader
+        title="Contact Me"
+        intro="Contact me to try the cello and schedule your first lesson free of charge!"
+        image="contact"
+        focus="50% 22%"
+      />
+      <section className="section section--first">
+        <div className="container contact">
+          <div className="contact__form">
             <form className="form" onSubmit={onSubmit}>
               <div className="field">
                 <label htmlFor="name">Name</label>
@@ -75,7 +73,20 @@ export default function Contact() {
               </p>
             </form>
           </div>
-          <Img name="contact" className="portrait portrait--sticky" eager />
+          <dl className="contact__details">
+            <dt>Email</dt>
+            <dd>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </dd>
+            <dt>Phone</dt>
+            <dd>
+              <a href={site.phoneHref}>{site.phone}</a>
+            </dd>
+            <dt>Where</dt>
+            <dd>South Jordan, Utah</dd>
+            <dt>When I teach</dt>
+            <dd>Afternoons and evenings, Monday through Thursday</dd>
+          </dl>
         </div>
       </section>
     </>

@@ -16,10 +16,13 @@ export default function About() {
 
   return (
     <>
-      <PageHeader title="My Cello Story" />
-      <section className="section">
-        <div className="container split split--photo-first">
-          <Img name="bio" className="portrait" eager />
+      <PageHeader title="My Cello Story" image="faq" focus="70% 40%" />
+      <section className="section section--first">
+        <div className="container split split--top">
+          <div className="collage">
+            <Img name="contact" className="photo" alt="Christina smiling with her cello" />
+            <Img name="bio" className="collage__snapshot" alt="Christina playing the cello as a young girl" />
+          </div>
           <div className="prose">
             {story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

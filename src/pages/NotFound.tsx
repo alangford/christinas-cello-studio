@@ -14,7 +14,7 @@ export default function NotFound() {
       <section className="section">
         <div className="container prose">
           <p>That address doesn&rsquo;t match a page on this site.</p>
-          <Link className="button button--dark" to="/">
+          <Link className="button" to="/">
             Go to the home page
           </Link>
         </div>
